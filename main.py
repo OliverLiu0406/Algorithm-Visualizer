@@ -7,16 +7,16 @@ from config import AppConfig
 import random
 
 #dialog functions
-@st.dialog("Settings", icon=":material/settings:", width="medium")
+@st.dialog("Settings", width="medium")
 def open_setting():
     #settings form
     with st.form("Settings"):
         #change speed
-        new_speed = st.slider("Set play speed(ms)", min_value=100, max_value=2000, value=ac.play_speed)
+        new_speed = st.slider("Step Delays(ms)", min_value=100, max_value=2000, value=ac.play_speed)
         ac.set_speed(new_speed)
         #change array length
         new_arr_len = st.number_input(
-            "Set array length",
+            "Array Length",
             min_value=5,
             max_value=30,
             value=int(ac.arr_len),
@@ -75,13 +75,18 @@ sorting_option_list = ["Bubble Sort",
                         "Quick Sort"]
 #Sidebar
 with st.sidebar:
-    st.header("Menu")
+    st.markdown('''
+        # **Algorithm Visualizer**
+        ###### Author: Liu Yihe ([@OliverLiu0406](https://github.com/OliverLiu0406))
+    ''')
+    st.divider()
     for opt in main_option_list:
         is_active = st.session_state.main_option == opt
         if st.button(opt, type="primary" if is_active else "secondary", width="stretch"):
             st.session_state.main_option = opt
             st.rerun()
-    if st.button("Settings"):
+    st.divider()
+    if st.button("Settings", icon=":material/settings:", help="Settings"):
         open_setting()
 
 #Main Page
