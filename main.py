@@ -28,11 +28,11 @@ def open_setting():
         #buttons
         col_1, col_2 = st.columns(2)
         with col_1:
-            if st.form_submit_button("Save & Refresh"):
+            if st.form_submit_button("Save",width="stretch"):
                 st.toast("Changes Saved!")
                 st.rerun()
         with col_2:
-            if st.form_submit_button("Back to Default"):
+            if st.form_submit_button("Default", width="stretch"):
                 ac.set_speed(600)
                 ac.set_arr_len(15)
                 st.toast("Set to Default!")
