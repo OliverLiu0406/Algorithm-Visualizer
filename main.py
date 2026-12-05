@@ -67,7 +67,7 @@ else:
 
 
 #State choices
-main_option_list = ["Sorting", "Searching", "Graph"]
+main_option_list = ["Sorting", "Searching", "Routing"]
 sorting_option_list = ["Bubble Sort",
                         "Selection Sort",
                         "Insertion Sort",
@@ -86,20 +86,24 @@ with st.sidebar:
 
 #Main Page
 if st.session_state.main_option == "Sorting":
-    sorting_opt = st.selectbox(label="Select an algorithm", options=sorting_option_list)
+    sorting_opt = st.selectbox(label="Select an algorithm", options=sorting_option_list, filter_mode=None)
 
-if sorting_opt == "Bubble Sort":
-    vs.print_bubble(ac.arr, ac.play_speed)
-elif sorting_opt == "Selection Sort":
-    vs.print_selection(ac.arr, ac.play_speed)
-elif sorting_opt == "Insertion Sort":
-    vs.print_insertion(ac.arr, ac.play_speed)
+    if sorting_opt == "Bubble Sort":
+        vs.print_bubble(ac.arr, ac.play_speed)
+    elif sorting_opt == "Selection Sort":
+        vs.print_selection(ac.arr, ac.play_speed)
+    elif sorting_opt == "Insertion Sort":
+        vs.print_insertion(ac.arr, ac.play_speed)
 
-col1, col2 = st.columns(2)
-with col1:
-    if st.button("Random", icon=":material/refresh:"):
-        ac.set_random_arr()
-        st.rerun()
-with col2:
-    if st.button("Customize Array", icon=":material/edit_square:"):
-        customize_array()
+    col1, col2 = st.columns(2)
+    with col1:
+        if st.button("Random", icon=":material/refresh:"):
+            ac.set_random_arr()
+            st.rerun()
+    with col2:
+        if st.button("Customize Array", icon=":material/edit_square:"):
+            customize_array()
+elif st.session_state.main_option == "Searching":
+    st.info("This page is under development. Please vist another time:>")
+elif st.session_state.main_option == "Routing":
+    st.info("This page is under development. Please vist another time:>")
