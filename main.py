@@ -2,7 +2,7 @@ import numpy as np
 import sort_algo as sa
 import visualizer as vs
 import streamlit as st
-from config import config
+from config import AppConfig
 
 #Help functions
 @st.dialog("Settings", icon=":material/settings:", width="medium")
@@ -10,7 +10,7 @@ def open_setting():
     #settings form
     with st.form("Settings"):
         #change speed
-        new_speed = st.slider("Set play speed(ms)", min_value=100, max_value=2000, value=config.play_speed)
+        new_speed = st.slider("Set play speed(ms)", min_value=100, max_value=2000, value=ac.play_speed)
         ac.set_speed(new_speed)
         #change array length
         new_arr_len = st.number_input(
@@ -43,7 +43,7 @@ if "sorting_option" not in st.session_state:
     st.session_state.sorting_option = "Bubble Sort"
 
 if "app_config" not in st.session_state:
-    st.session_state.app_config = config
+    st.session_state.app_config = AppConfig()
     ac = st.session_state.app_config
     ac.set_random_arr()
 else:

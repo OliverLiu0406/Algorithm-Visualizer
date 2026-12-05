@@ -41,7 +41,3 @@ class AppConfig:
             for i in range(len(list)): 
                 new_arr[i] = list[i]
             self.arr = new_arr
-            
-
-
-config = AppConfig()
