@@ -9,13 +9,14 @@ def _init_arr_frame_generator(arr):
     }
     return initial_frame
 
-def _sort_complete_frame(arr, frame_data):
+def _sort_complete_frame(arr, frame_data, step_count):
     frame_data.append({
                         "data": [{
                             "y": arr.copy(),
                             "type": "bar",
                             "marker": {"color": "limegreen"}
-                        }]
+                        }],
+                        "name": f"step_{step_count+1}"
                     })
 
 
@@ -48,7 +49,7 @@ def bubble_sort(raw_arr):
                     is_swaped = True
 
             if not is_swaped:
-                _sort_complete_frame(arr, frame_data)
+                _sort_complete_frame(arr, frame_data, step_count)
                 return arr, frame_data, step_count
 
 def selection_sort(raw_arr):
@@ -80,7 +81,7 @@ def selection_sort(raw_arr):
                     min_index = j
             if min_index != i:
                 arr[i], arr[min_index] = arr[min_index], arr[i]
-        _sort_complete_frame(arr, frame_data)
+        _sort_complete_frame(arr, frame_data, step_count)
         return arr, frame_data, step_count
 
 def insertion_sort(raw_arr):
@@ -110,5 +111,5 @@ def insertion_sort(raw_arr):
                 arr[j-1], arr[j] = arr[j], arr[j-1]
                 j -= 1
 
-        _sort_complete_frame(arr, frame_data)
+        _sort_complete_frame(arr, frame_data, step_count)
         return arr, frame_data, step_count
