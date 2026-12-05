@@ -28,6 +28,15 @@ def print_bubble(arr, playspeed=600):
                         "args": [[None], {"frame": {"duration": 0, "redraw": False}, "mode": "immediate"}]
                     }
                 ]
+            }],
+            "sliders": [{
+                "active": 0,
+                "currentvalue": {"prefix": "Step: "},
+                "steps": [{
+                    "label": str(i),
+                    "method": "animate",
+                    "args": [[f"step_{i}"], {"frame": {"duration": 0, "redraw": True}, "mode": "immediate"}]
+                } for i in range(len(frame_data))]
             }]
         },
         "frames": frame_data
