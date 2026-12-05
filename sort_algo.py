@@ -1,19 +1,22 @@
 import numpy as np
 
-def bubble_sort(arr):
-    swap_count = 0
-    step_count = 0
-    frame_data = []
-    local_arr = arr.copy()
+def _init_arr_frame_generator(arr):
     initial_frame = {
         "data": [{
-            "y": local_arr.copy(),
+            "y": arr.copy(),
             "type": "bar",
             "marker": {"color": "royalblue"}
         }],
         "name": "step_0"
     }
-    frame_data.append(initial_frame)
+    return initial_frame
+
+def bubble_sort(arr):
+    swap_count = 0
+    step_count = 0
+    frame_data = []
+    local_arr = arr.copy()
+    frame_data.append(_init_arr_frame_generator(local_arr))
 
     #Bubble sorting
     for i in range(len(local_arr)):
@@ -47,3 +50,4 @@ def bubble_sort(arr):
             return local_arr, frame_data, swap_count, step_count
         
     return None, None, -1, -1
+
