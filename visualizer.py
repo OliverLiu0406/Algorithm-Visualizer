@@ -1,0 +1,36 @@
+import numpy as np
+import sort_algo as sa
+import plotly.graph_objects as go
+import streamlit as st
+from config import config
+
+def print_bubble(arr, playspeed=600):
+    initial_arr = arr.copy()
+    final_arr, frame_data, swap_count, step_count = sa.bubble_sort(initial_arr)
+
+    fig_dict = {
+        "data": [{"y":initial_arr, "marker": {"color":"royalblue"}, "type": "bar"}],
+        "layout": {
+            "title": "Bubble Sort",
+            "yaxis": {"range": [0, 100]},
+            "updatemenus": [{
+                "type": "buttons",
+                "showactive": False,
+                "buttons": [
+                    {
+                        "label": "Auto Play",
+                        "method": "animate",
+                        "args": [None, {"frame": {"duration": playspeed, "redraw": True}, "fromcurrent": True}]
+                    },
+                    {
+                        "label": "Pause",
+                        "method": "animate",
+                        "args": [[None], {"frame": {"duration": 0, "redraw": False}, "mode": "immediate"}]
+                    }
+                ]
+            }]
+        },
+        "frames": frame_data
+    }
+
+    st.plotly_chart(fig_dict, width="stretch")
