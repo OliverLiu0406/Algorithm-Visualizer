@@ -2,9 +2,11 @@ import numpy as np
 import sort_algo as sa
 import visualizer as vs
 import streamlit as st
+import pandas as pd
 from config import AppConfig
+import random
 
-#Help functions
+#dialog functions
 @st.dialog("Settings", icon=":material/settings:", width="medium")
 def open_setting():
     #settings form
@@ -21,6 +23,7 @@ def open_setting():
             step=1
         )
         ac.set_arr_len(new_arr_len)
+        ac.set_random_arr()
 
         #buttons
         col_1, col_2 = st.columns(2)
@@ -32,8 +35,21 @@ def open_setting():
             if st.form_submit_button("Back to Default"):
                 ac.set_speed(600)
                 ac.set_arr_len(15)
-                st.toast("Back to Default!")
+                st.toast("Set to Default!")
                 st.rerun()
+
+@st.dialog("Customize Array", width="medium")
+def customize_array():
+    with st.form("Customize Array"):
+        #Test Feature - Customize array
+        df = pd.DataFrame([ac.get_arr()], columns=[i for i in range(len(ac.get_arr()))])
+        edited_df = st.data_editor(df, hide_index=True, column_config=
+                                   {col: st.column_config.NumberColumn(min_value=1, max_value=100, required=True)
+                                    for col in df.columns})
+        new_arr = edited_df.iloc[0].tolist()
+        if st.form_submit_button("Save"):
+            ac.set_costom_arr(new_arr)
+            st.rerun()
 
 #Initialise
 if "main_option" not in st.session_state:
@@ -57,7 +73,6 @@ sorting_option_list = ["Bubble Sort",
                         "Insertion Sort",
                         "Merge Sort",
                         "Quick Sort"]
-
 #Sidebar
 with st.sidebar:
     st.header("Menu")
@@ -80,7 +95,11 @@ elif sorting_opt == "Selection Sort":
 elif sorting_opt == "Insertion Sort":
     vs.print_insertion(ac.arr, ac.play_speed)
 
-if st.button("Random / Refresh", icon=":material/refresh:"):
-    ac.set_random_arr()
-    st.rerun()
-            
+col1, col2 = st.columns(2)
+with col1:
+    if st.button("Random", icon=":material/refresh:"):
+        ac.set_random_arr()
+        st.rerun()
+with col2:
+    if st.button("Customize Array", icon=":material/edit_square:"):
+        customize_array()

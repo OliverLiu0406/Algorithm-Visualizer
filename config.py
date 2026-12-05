@@ -33,11 +33,8 @@ class AppConfig:
     def get_arr(self):
         return self.arr
 
-    def set_costom_arr(self, list): 
-        if len(list) != self.arr_len:
+    def set_costom_arr(self, arr): 
+        if len(arr) != self.arr_len:
             return
         else:
-            new_arr = []
-            for i in range(len(list)): 
-                new_arr[i] = list[i]
-            self.arr = new_arr
+            self.arr = arr.copy()
