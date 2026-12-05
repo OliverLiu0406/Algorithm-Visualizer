@@ -75,7 +75,10 @@ if st.session_state.main_option == "Sorting":
 
 if sorting_opt == "Bubble Sort":
     vs.print_bubble(ac.arr, ac.play_speed)
-    if st.button("Random / Refresh", icon=":material/refresh:"):
-        ac.set_random_arr()
-        st.rerun()
+elif sorting_opt == "Selection Sort":
+    vs.print_selection(ac.arr, ac.play_speed)
+
+if st.button("Random / Refresh", icon=":material/refresh:"):
+    ac.set_random_arr()
+    st.rerun()
             

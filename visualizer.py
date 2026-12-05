@@ -4,10 +4,7 @@ import plotly.graph_objects as go
 import streamlit as st
 from config import config
 
-def print_bubble(arr, playspeed=600):
-    initial_arr = arr.copy()
-    final_arr, frame_data, swap_count, step_count = sa.bubble_sort(initial_arr)
-
+def fig_dict_generator(initial_arr, frame_data, playspeed):
     fig_dict = {
         "data": [{"y":initial_arr, "marker": {"color":"royalblue"}, "type": "bar"}],
         "layout": {
@@ -41,5 +38,16 @@ def print_bubble(arr, playspeed=600):
         },
         "frames": frame_data
     }
+    return fig_dict
 
+def print_bubble(arr, playspeed=600):
+    initial_arr = arr.copy()
+    final_arr, frame_data, swap_count, step_count = sa.bubble_sort(initial_arr)
+    fig_dict = fig_dict_generator(initial_arr, frame_data, playspeed)
+    st.plotly_chart(fig_dict, width="stretch")
+
+def print_selection(arr, playspeed=600):
+    initial_arr = arr.copy()
+    final_arr, frame_data, swap_count, step_count = sa.selection_sort(initial_arr)
+    fig_dict = fig_dict_generator(initial_arr, frame_data, playspeed)
     st.plotly_chart(fig_dict, width="stretch")
