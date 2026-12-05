@@ -42,12 +42,18 @@ def fig_dict_generator(initial_arr, frame_data, playspeed):
 
 def print_bubble(arr, playspeed=600):
     initial_arr = arr.copy()
-    final_arr, frame_data, swap_count, step_count = sa.bubble_sort(initial_arr)
+    final_arr, frame_data, step_count = sa.bubble_sort(initial_arr)
     fig_dict = fig_dict_generator(initial_arr, frame_data, playspeed)
     st.plotly_chart(fig_dict, width="stretch")
 
 def print_selection(arr, playspeed=600):
     initial_arr = arr.copy()
-    final_arr, frame_data, swap_count, step_count = sa.selection_sort(initial_arr)
+    final_arr, frame_data, step_count = sa.selection_sort(initial_arr)
+    fig_dict = fig_dict_generator(initial_arr, frame_data, playspeed)
+    st.plotly_chart(fig_dict, width="stretch")
+
+def print_insertion(arr, playspeed=600):
+    initial_arr = arr.copy()
+    final_arr, frame_data, step_count = sa.insertion_sort(initial_arr)
     fig_dict = fig_dict_generator(initial_arr, frame_data, playspeed)
     st.plotly_chart(fig_dict, width="stretch")

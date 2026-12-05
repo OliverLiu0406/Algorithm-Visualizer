@@ -77,6 +77,8 @@ if sorting_opt == "Bubble Sort":
     vs.print_bubble(ac.arr, ac.play_speed)
 elif sorting_opt == "Selection Sort":
     vs.print_selection(ac.arr, ac.play_speed)
+elif sorting_opt == "Insertion Sort":
+    vs.print_insertion(ac.arr, ac.play_speed)
 
 if st.button("Random / Refresh", icon=":material/refresh:"):
     ac.set_random_arr()
