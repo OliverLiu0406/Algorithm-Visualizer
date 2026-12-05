@@ -4,11 +4,11 @@ import plotly.graph_objects as go
 import streamlit as st
 from config import config
 
-def fig_dict_generator(initial_arr, frame_data, playspeed):
+def fig_dict_generator(initial_arr, frame_data, playspeed, tittle="tittle"):
     fig_dict = {
         "data": [{"y":initial_arr, "marker": {"color":"royalblue"}, "type": "bar"}],
         "layout": {
-            "title": "Bubble Sort",
+            "title": tittle,
             "yaxis": {"range": [0, 100]},
             "updatemenus": [{
                 "type": "buttons",
@@ -43,17 +43,17 @@ def fig_dict_generator(initial_arr, frame_data, playspeed):
 def print_bubble(arr, playspeed=600):
     initial_arr = arr.copy()
     final_arr, frame_data, step_count = sa.bubble_sort(initial_arr)
-    fig_dict = fig_dict_generator(initial_arr, frame_data, playspeed)
+    fig_dict = fig_dict_generator(initial_arr, frame_data, playspeed, "Bubble Sort")
     st.plotly_chart(fig_dict, width="stretch")
 
 def print_selection(arr, playspeed=600):
     initial_arr = arr.copy()
     final_arr, frame_data, step_count = sa.selection_sort(initial_arr)
-    fig_dict = fig_dict_generator(initial_arr, frame_data, playspeed)
+    fig_dict = fig_dict_generator(initial_arr, frame_data, playspeed, "Selection Sort")
     st.plotly_chart(fig_dict, width="stretch")
 
 def print_insertion(arr, playspeed=600):
     initial_arr = arr.copy()
     final_arr, frame_data, step_count = sa.insertion_sort(initial_arr)
-    fig_dict = fig_dict_generator(initial_arr, frame_data, playspeed)
+    fig_dict = fig_dict_generator(initial_arr, frame_data, playspeed, "Insertion Sort")
     st.plotly_chart(fig_dict, width="stretch")

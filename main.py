@@ -21,6 +21,8 @@ def open_setting():
             step=1
         )
         ac.set_arr_len(new_arr_len)
+        #custom array
+        st.number_input("Insert a number")
 
         #buttons
         col_1, col_2 = st.columns(2)
