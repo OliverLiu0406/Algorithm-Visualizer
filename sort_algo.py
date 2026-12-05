@@ -1,5 +1,3 @@
-import numpy as np
-
 def _init_arr_frame_generator(arr):
     initial_frame = {
         "data": [{
@@ -10,6 +8,16 @@ def _init_arr_frame_generator(arr):
         "name": "step_0"
     }
     return initial_frame
+
+def _sort_complete_frame(arr, frame_data):
+    frame_data.append({
+                        "data": [{
+                            "y": arr.copy(),
+                            "type": "bar",
+                            "marker": {"color": "limegreen"}
+                        }]
+                    })
+
 
 def bubble_sort(raw_arr):
     if len(raw_arr) == 0:
@@ -42,13 +50,7 @@ def bubble_sort(raw_arr):
                     is_swaped = True
 
             if not is_swaped:
-                frame_data.append({
-                    "data": [{
-                        "y": arr.copy(),
-                        "type": "bar",
-                        "marker": {"color": "limegreen"}
-                    }]
-                })
+                _sort_complete_frame(arr, frame_data)
                 return arr, frame_data, swap_count, step_count
 
 def selection_sort(raw_arr):
@@ -69,7 +71,7 @@ def selection_sort(raw_arr):
                                 "data": [{
                                     "y": arr.copy(),
                                     "type": "bar",
-                                    "marker": {"color": ["gold" if idx==min_index
+                                    "marker": {"color": ["mediumturquoise" if idx==min_index
                                                             else ("mediumseagreen" if idx in range(0, i)
                                                             else "orange" if idx==j
                                                             else "royalblue")
@@ -82,5 +84,5 @@ def selection_sort(raw_arr):
             if min_index != i:
                 arr[i], arr[min_index] = arr[min_index], arr[i]
                 swap_count += 1
-
+        _sort_complete_frame(arr, frame_data)
         return arr, frame_data, swap_count, step_count
