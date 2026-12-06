@@ -101,6 +101,8 @@ if st.session_state.main_option == "Sorting":
         vs.print_insertion(ac.arr.copy(), ac.play_speed)
     elif sorting_opt == "Merge Sort":
         vs.print_merge(ac.arr.copy(), ac.play_speed)
+    elif sorting_opt == "Quick Sort":
+        st.info("This page is under devlopment ^ ^")
 
     col1, col2 = st.columns(2)
     with col1:

@@ -25,75 +25,75 @@ def _frame_data_generator(arr, frame_data, frame_type: FrameType, step_count=0, 
 def bubble_sort(arr):
     if len(arr) == 0:
         return None, None, -1
-    else:
-        step_count = 0
-        frame_data = []
-        _frame_data_generator(arr, frame_data, FrameType.INIT)
+    
+    step_count = 0
+    frame_data = []
+    _frame_data_generator(arr, frame_data, FrameType.INIT)
 
-        for i in range(len(arr)):
-            is_swaped = False
-            for j in range(1, len(arr) - i):
-                step_count += 1
-                _frame_data_generator(arr, frame_data, FrameType.SEGMENT,step_count,
-                                     ["gold" if idx==j-1
-                                     else ("mediumseagreen" if idx in range(len(arr) - i, len(arr))
-                                     else "royalblue")
-                                     for idx in range(len(arr))])
-                if arr[j-1] > arr[j]:
-                    arr[j-1], arr[j] = arr[j], arr[j-1]
-                    is_swaped = True
+    for i in range(len(arr)):
+        is_swaped = False
+        for j in range(1, len(arr) - i):
+            step_count += 1
+            _frame_data_generator(arr, frame_data, FrameType.SEGMENT,step_count,
+                                    ["gold" if idx==j-1
+                                    else ("mediumseagreen" if idx in range(len(arr) - i, len(arr))
+                                    else "royalblue")
+                                    for idx in range(len(arr))])
+            if arr[j-1] > arr[j]:
+                arr[j-1], arr[j] = arr[j], arr[j-1]
+                is_swaped = True
 
-            if not is_swaped:
-                _frame_data_generator(arr, frame_data, FrameType.COMPLETE,step_count)
-                return arr, frame_data, step_count
+        if not is_swaped:
+            _frame_data_generator(arr, frame_data, FrameType.COMPLETE,step_count)
+            return arr, frame_data, step_count
 
 def selection_sort(arr):
     if len(arr) == 0:
         return None, None, -1
-    else:
-        step_count = 0
-        frame_data = []
-        _frame_data_generator(arr, frame_data, FrameType.INIT)
 
-        for i in range(len(arr)-1):
-            min_index = i
-            for j in range(i+1, len(arr)):
-                step_count += 1
-                _frame_data_generator(arr, frame_data, FrameType.SEGMENT, step_count,
-                                     ["mediumturquoise" if idx==min_index
-                                     else ("mediumseagreen" if idx in range(0, i)
-                                     else "orange" if idx==j
-                                     else "royalblue")
-                                     for idx in range(len(arr))])
-                if arr[j] < arr[min_index]:
-                    min_index = j
-            if min_index != i:
-                arr[i], arr[min_index] = arr[min_index], arr[i]
-        _frame_data_generator(arr, frame_data, FrameType.COMPLETE,step_count)
-        return arr, frame_data, step_count
+    step_count = 0
+    frame_data = []
+    _frame_data_generator(arr, frame_data, FrameType.INIT)
+
+    for i in range(len(arr)-1):
+        min_index = i
+        for j in range(i+1, len(arr)):
+            step_count += 1
+            _frame_data_generator(arr, frame_data, FrameType.SEGMENT, step_count,
+                                    ["mediumturquoise" if idx==min_index
+                                    else ("mediumseagreen" if idx in range(0, i)
+                                    else "orange" if idx==j
+                                    else "royalblue")
+                                    for idx in range(len(arr))])
+            if arr[j] < arr[min_index]:
+                min_index = j
+        if min_index != i:
+            arr[i], arr[min_index] = arr[min_index], arr[i]
+    _frame_data_generator(arr, frame_data, FrameType.COMPLETE,step_count)
+    return arr, frame_data, step_count
 
 def insertion_sort(arr):
     if len(arr) == 0:
         return None, None, -1
-    else:
-        step_count = 0
-        frame_data = []
-        _frame_data_generator(arr, frame_data, FrameType.INIT)
+    
+    step_count = 0
+    frame_data = []
+    _frame_data_generator(arr, frame_data, FrameType.INIT)
 
-        for i in range(1, len(arr)):
-           j = i
-           while j > 0 and arr[j-1] > arr[j]:
-                step_count += 1
-                _frame_data_generator(arr, frame_data, FrameType.SEGMENT, step_count,
-                                     ["gold" if idx==j
-                                     else ("mediumseagreen" if idx in range(0, i)
-                                     else "royalblue")
-                                     for idx in range(len(arr))])
-                arr[j-1], arr[j] = arr[j], arr[j-1]
-                j -= 1
+    for i in range(1, len(arr)):
+        j = i
+        while j > 0 and arr[j-1] > arr[j]:
+            step_count += 1
+            _frame_data_generator(arr, frame_data, FrameType.SEGMENT, step_count,
+                                    ["gold" if idx==j
+                                    else ("mediumseagreen" if idx in range(0, i)
+                                    else "royalblue")
+                                    for idx in range(len(arr))])
+            arr[j-1], arr[j] = arr[j], arr[j-1]
+            j -= 1
 
-        _frame_data_generator(arr, frame_data, FrameType.COMPLETE,step_count)
-        return arr, frame_data, step_count
+    _frame_data_generator(arr, frame_data, FrameType.COMPLETE,step_count)
+    return arr, frame_data, step_count
 
 def merge(left, right, frame_data, step_count_dict, segment_range):
     current_full_array = st.session_state.merge_arr
@@ -138,18 +138,19 @@ def merge_sort_helper(arr, frame_data, step_count_dict, total_length, segment_ra
 def merge_sort(arr):
     if len(arr) == 0:
         return None, None, -1
-    else:
-        if "merge_arr" not in st.session_state:
-            st.session_state.merge_arr = arr.copy()
 
-        step_count_dict = {"step_count": 0}
-        frame_data = []
-        _frame_data_generator(arr, frame_data, FrameType.INIT)
+    if "merge_arr" not in st.session_state:
+        st.session_state.merge_arr = arr.copy()
 
-        sorted_arr = merge_sort_helper(arr, frame_data, step_count_dict, len(arr), {"start":0, "end":len(arr)-1})
+    step_count_dict = {"step_count": 0}
+    frame_data = []
+    _frame_data_generator(arr, frame_data, FrameType.INIT)
 
-        _frame_data_generator(sorted_arr, frame_data, FrameType.COMPLETE, step_count_dict["step_count"])
+    sorted_arr = merge_sort_helper(arr, frame_data, step_count_dict, len(arr), {"start":0, "end":len(arr)-1})
 
-        if "merge_arr" in st.session_state:
-            del st.session_state.merge_arr
-        return sorted_arr, frame_data, step_count_dict["step_count"]
+    _frame_data_generator(sorted_arr, frame_data, FrameType.COMPLETE, step_count_dict["step_count"])
+
+    if "merge_arr" in st.session_state:
+        del st.session_state.merge_arr
+    return sorted_arr, frame_data, step_count_dict["step_count"]
+
