@@ -179,7 +179,7 @@ def partition(arr, step_count_dict, frame_data, low, high):
                                else "royalblue" if idx in range(j, high)
                                else "darkgray"
                                for idx in range(len(arr))],
-                               f"Pivot: {arr[high]:.0f}, i: {arr[i]:.0f}, j: {arr[j]:.0f}")
+                               f"Pivot: {arr[high]:.0f}, i: {f"{arr[i]:.0f}" if i != -1 else -1}, j: {arr[j]:.0f}")
         if arr[j] <= pivot:
             i += 1
             arr[j], arr[i] = arr[i], arr[j]
