@@ -94,11 +94,11 @@ if st.session_state.main_option == "Sorting":
     sorting_opt = st.selectbox(label="Select an algorithm", options=sorting_option_list, filter_mode=None)
 
     if sorting_opt == "Bubble Sort":
-        vs.print_bubble(ac.arr, ac.play_speed)
+        vs.print_bubble(ac.arr.copy(), ac.play_speed)
     elif sorting_opt == "Selection Sort":
-        vs.print_selection(ac.arr, ac.play_speed)
+        vs.print_selection(ac.arr.copy(), ac.play_speed)
     elif sorting_opt == "Insertion Sort":
-        vs.print_insertion(ac.arr, ac.play_speed)
+        vs.print_insertion(ac.arr.copy(), ac.play_speed)
 
     col1, col2 = st.columns(2)
     with col1:

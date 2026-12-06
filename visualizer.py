@@ -40,19 +40,16 @@ def fig_dict_generator(initial_arr, frame_data, playspeed, tittle="tittle"):
     return fig_dict
 
 def print_bubble(arr, playspeed=600):
-    initial_arr = arr.copy()
-    final_arr, frame_data, step_count = sa.bubble_sort(initial_arr)
-    fig_dict = fig_dict_generator(initial_arr, frame_data, playspeed, "Bubble Sort")
+    final_arr, frame_data, step_count = sa.bubble_sort(arr.copy())
+    fig_dict = fig_dict_generator(arr, frame_data, playspeed, "Bubble Sort")
     st.plotly_chart(fig_dict, width="stretch")
 
 def print_selection(arr, playspeed=600):
-    initial_arr = arr.copy()
-    final_arr, frame_data, step_count = sa.selection_sort(initial_arr)
-    fig_dict = fig_dict_generator(initial_arr, frame_data, playspeed, "Selection Sort")
+    final_arr, frame_data, step_count = sa.selection_sort(arr.copy())
+    fig_dict = fig_dict_generator(arr, frame_data, playspeed, "Selection Sort")
     st.plotly_chart(fig_dict, width="stretch")
 
 def print_insertion(arr, playspeed=600):
-    initial_arr = arr.copy()
-    final_arr, frame_data, step_count = sa.insertion_sort(initial_arr)
-    fig_dict = fig_dict_generator(initial_arr, frame_data, playspeed, "Insertion Sort")
+    final_arr, frame_data, step_count = sa.insertion_sort(arr.copy())
+    fig_dict = fig_dict_generator(arr, frame_data, playspeed, "Insertion Sort")
     st.plotly_chart(fig_dict, width="stretch")
