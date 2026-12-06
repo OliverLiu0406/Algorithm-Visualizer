@@ -43,7 +43,8 @@ def bubble_sort(arr):
                                     ["gold" if idx==j-1
                                     else ("mediumseagreen" if idx in range(len(arr) - i, len(arr))
                                     else "royalblue")
-                                    for idx in range(len(arr))])
+                                    for idx in range(len(arr))],
+                                    f"Compare {arr[j-1]:.0f} and {arr[j]:.0f} {": Swap" if arr[j-1]>arr[j] else ""}")
             if arr[j-1] > arr[j]:
                 arr[j-1], arr[j] = arr[j], arr[j-1]
                 is_swaped = True
