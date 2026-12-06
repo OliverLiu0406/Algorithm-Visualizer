@@ -13,9 +13,10 @@ def fig_dict_generator(initial_arr, frame_data, playspeed, tittle="tittle"):
             "updatemenus": [{
                 "type": "buttons",
                 "showactive": False,
+                "y": -0.05,
                 "buttons": [
                     {
-                        "label": "Auto Play",
+                        "label": "Play",
                         "method": "animate",
                         "args": [None, {"frame": {"duration": playspeed, "redraw": True}, "fromcurrent": True}]
                     },
