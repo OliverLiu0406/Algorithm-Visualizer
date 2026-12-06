@@ -114,8 +114,11 @@ def merge(left, right, frame_data, step_count_dict, segment_range):
                                 ["lightsalmon" if idx in range(segment_range["start"],segment_range["start"]+len(left))
                                 else "lightskyblue" if idx in range(segment_range["start"]+len(left),segment_range["end"]+1)
                                 else "darkgray"
-                                for idx in range(len(current_full_array))
-                              ])
+                                for idx in range(len(current_full_array))],
+                                f"Left: {left[left_current_index:]}, Right: {
+                                right[right_current_index:]}, take {(left[left_current_index] if right_current_index >= len(right)
+                                                                    or (left_current_index < len(left) and left[left_current_index]
+                                                                        <= right[right_current_index]) else right[right_current_index]):.0f}")
 
         if right_current_index >= len(right) or (left_current_index < len(left) and left[left_current_index] <= right[right_current_index]):
             merged_arr[i] = left[left_current_index]
@@ -137,7 +140,8 @@ def merge_sort_helper(arr, frame_data, step_count_dict, total_length, segment_ra
                             ["lightsalmon" if idx in range(segment_range["start"],segment_range["start"]+mid_index)
                             else ("skyblue" if idx in range(segment_range["start"]+mid_index,segment_range["end"]+1)
                             else("darkgray")
-                            )for idx in range(len(current_full_array))])
+                            )for idx in range(len(current_full_array))],
+                            f"Split between {arr[mid_index-1]:.0f} and {arr[mid_index]:.0f}")
 
     left = merge_sort_helper(arr[:mid_index], frame_data, step_count_dict, total_length, {"start": segment_range["start"], "end": segment_range["start"]+mid_index-1})
     right = merge_sort_helper(arr[mid_index:], frame_data, step_count_dict, total_length, {"start": segment_range["start"]+mid_index, "end": segment_range["end"]})
