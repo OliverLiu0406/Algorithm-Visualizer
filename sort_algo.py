@@ -95,7 +95,8 @@ def insertion_sort(arr):
                                     ["gold" if idx==j
                                     else ("mediumseagreen" if idx in range(0, i)
                                     else "royalblue")
-                                    for idx in range(len(arr))])
+                                    for idx in range(len(arr))],
+                                    f"Insert {arr[j]:.0f} to its correct position")
             arr[j-1], arr[j] = arr[j], arr[j-1]
             j -= 1
 
