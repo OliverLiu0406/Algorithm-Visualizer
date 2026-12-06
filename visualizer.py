@@ -16,28 +16,19 @@ def fig_dict_generator(initial_arr, frame_data, playspeed, tittle="tittle"):
                 "showactive": False,
                 "y": -0.05,
                 "buttons": [
-                    {
-                        "label": "Play",
-                        "method": "animate",
-                        "args": [None, {"frame": {"duration": playspeed, "redraw": True}, "fromcurrent": True}]
-                    },
-                    {
-                        "label": "Pause",
-                        "method": "animate",
-                        "args": [[None], {"frame": {"duration": 0, "redraw": False}, "mode": "immediate"}]
-                    }
-                ]
-
-            }],
+                        {"label": "Play", "method": "animate",
+                            "args": [None, {"frame": {"duration": playspeed, "redraw": True}, "fromcurrent": True}]},
+                        {"label": "Pause", "method": "animate",
+                        "args": [[None], {"frame": {"duration": 0, "redraw": False}, "mode": "immediate"}]}]}],
             "sliders": [{
                 "active": 0,
                 "currentvalue": {"prefix": "Step: "},
                 "steps": [{
-                    "label": str(i),
-                    "method": "animate",
-                    "args": [[f"step_{i}"], {"frame": {"duration": 0, "redraw": True}, "mode": "immediate"}]
-                } for i in range(len(frame_data))]
-            }]
+                "label": str(i),
+                "method": "animate",
+                "args": [[f"step_{i}"], {"frame": {"duration": 0, "redraw": True}, "mode": "immediate"}]}
+                for i in range(len(frame_data))]
+                }]
         },
         "frames": frame_data
     }
