@@ -70,7 +70,8 @@ def selection_sort(arr):
                                     else ("mediumseagreen" if idx in range(0, i)
                                     else "orange" if idx==j
                                     else "royalblue")
-                                    for idx in range(len(arr))])
+                                    for idx in range(len(arr))],
+                                    f"Current minimum: {arr[min_index]:.0f}")
             if arr[j] < arr[min_index]:
                 min_index = j
         if min_index != i:
