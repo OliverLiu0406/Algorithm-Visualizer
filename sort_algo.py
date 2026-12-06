@@ -7,7 +7,7 @@ class FrameType(Enum):
     SEGMENT = 'segment'
     COMPLETE = 'complete'
 
-def _frame_data_generator(arr, frame_data, frame_type: FrameType, step_count=0, color_list=None):
+def _frame_data_generator(arr, frame_data, frame_type: FrameType, step_count=0, color_list=None, description=None):
     if frame_type==FrameType.SEGMENT and color_list==None:
         return
     frame_data.append({
@@ -21,7 +21,10 @@ def _frame_data_generator(arr, frame_data, frame_type: FrameType, step_count=0, 
                 "text": arr.copy(),
                 "textposition": "outside"
                 }],
-            "name": f"step_{step_count+1}" if frame_type==FrameType.COMPLETE else f"step_{step_count}"
+            "name": f"step_{step_count+1}" if frame_type==FrameType.COMPLETE else f"step_{step_count}",
+            "layout":{
+                "title":{"text":f"{description if description!=None else ""}"}
+            }
         })
 
 def bubble_sort(arr):
@@ -163,6 +166,7 @@ def partition(arr, step_count_dict, frame_data, low, high):
         step_count_dict["step_count"] += 1
         _frame_data_generator(arr, frame_data, FrameType.SEGMENT, step_count_dict["step_count"],
                               ["gold" if idx==high
+                               else "orange" if idx == j
                                else "skyblue" if idx in range(low, i+1)
                                else "lightsalmon" if idx in range(i+1, j)
                                else "royalblue" if idx in range(j, high)

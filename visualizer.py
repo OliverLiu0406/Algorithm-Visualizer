@@ -9,6 +9,7 @@ def fig_dict_generator(initial_arr, frame_data, playspeed, tittle="tittle"):
         "layout": {
             "title": tittle,
             "yaxis": {"range": [0, 110]},
+            "xaxis": {"showticklabels": False},
             "updatemenus": [{
                 "type": "buttons",
                 "showactive": False,
@@ -24,6 +25,7 @@ def fig_dict_generator(initial_arr, frame_data, playspeed, tittle="tittle"):
                         "args": [[None], {"frame": {"duration": 0, "redraw": False}, "mode": "immediate"}]
                     }
                 ]
+
             }],
             "sliders": [{
                 "active": 0,
