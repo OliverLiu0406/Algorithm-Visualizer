@@ -25,3 +25,7 @@ def test_merge_sort(sample_arr):
     assert np.array_equal(sorted_arr, [-5, 1, 3, 4, 7])
     assert frame_data != None
     assert step_count != -1
+
+def tets_quick_sort(sample_arr):
+    sorted_arr, frame_data, step_count = sa.quick_sort(sample_arr)
+    assert sorted_arr == [-5, 1, 3, 4, 7]

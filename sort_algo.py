@@ -17,7 +17,9 @@ def _frame_data_generator(arr, frame_data, frame_type: FrameType, step_count=0, 
                 "marker": {"color": "royalblue" if frame_type==FrameType.INIT
                            else("mediumaquamarine" if frame_type==FrameType.COMPLETE
                            else(color_list))
-                           }
+                           },
+                "text": arr.copy(),
+                "textposition": "outside"
                 }],
             "name": f"step_{step_count+1}" if frame_type==FrameType.COMPLETE else f"step_{step_count}"
         })
@@ -152,5 +154,44 @@ def merge_sort(arr):
 
     if "merge_arr" in st.session_state:
         del st.session_state.merge_arr
-    return sorted_arr, frame_data, step_count_dict["step_count"]
+    return sorted_arr, frame_data, step_count_dict["step_count"]  
 
+def partition(arr, step_count_dict, frame_data, low, high):
+    pivot = arr[high]
+    i = low - 1
+    for j in range(low, high):
+        step_count_dict["step_count"] += 1
+        _frame_data_generator(arr, frame_data, FrameType.SEGMENT, step_count_dict["step_count"],
+                              ["gold" if idx==high
+                               else "skyblue" if idx in range(low, i+1)
+                               else "lightsalmon" if idx in range(i+1, j)
+                               else "royalblue" if idx in range(j, high)
+                               else "darkgray"
+                               for idx in range(len(arr))])
+        if arr[j] <= pivot:
+            i += 1
+            arr[j], arr[i] = arr[i], arr[j]
+    i += 1
+    arr[high], arr[i] = arr[i], arr[high]
+    return i
+
+def quick_sort_helper(arr, step_count_dict, frame_data, low=0, high=None):
+    if len(arr) == 0:
+        return
+    elif high == None:
+        high = len(arr) - 1
+    if low < high:
+        pivot = partition(arr, step_count_dict, frame_data, low, high)
+        quick_sort_helper(arr, step_count_dict, frame_data, low, pivot-1)
+        quick_sort_helper(arr, step_count_dict, frame_data, pivot+1, high)
+    return arr.copy()
+
+def quick_sort(arr):
+    if len(arr) == 0:
+        return None, None, -1
+    step_count_dict = {"step_count": 0}
+    frame_data = []
+    _frame_data_generator(arr, frame_data, FrameType.INIT)
+    sorted_arr = quick_sort_helper(arr, step_count_dict, frame_data)
+    _frame_data_generator(sorted_arr, frame_data, FrameType.COMPLETE, step_count_dict["step_count"])
+    return sorted_arr, frame_data, step_count_dict["step_count"]

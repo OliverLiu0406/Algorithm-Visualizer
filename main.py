@@ -82,7 +82,7 @@ with st.sidebar:
     st.divider()
     for opt in main_option_list:
         is_active = st.session_state.main_option == opt
-        if st.button(opt, type="primary" if is_active else "secondary", width="stretch"):
+        if st.button(opt, type="primary" if is_active else "secondary", width="stretch", disabled=True if opt is not "Sorting" else False):
             st.session_state.main_option = opt
             st.rerun()
     st.divider()
@@ -102,7 +102,7 @@ if st.session_state.main_option == "Sorting":
     elif sorting_opt == "Merge Sort":
         vs.print_merge(ac.arr.copy(), ac.play_speed)
     elif sorting_opt == "Quick Sort":
-        st.info("This page is under devlopment ^ ^")
+        vs.print_quick(ac.arr.copy(), ac.play_speed)
 
     col1, col2 = st.columns(2)
     with col1:

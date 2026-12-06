@@ -8,7 +8,7 @@ def fig_dict_generator(initial_arr, frame_data, playspeed, tittle="tittle"):
         "data": [{"y":initial_arr, "marker": {"color":"royalblue"}, "type": "bar"}],
         "layout": {
             "title": tittle,
-            "yaxis": {"range": [0, 100]},
+            "yaxis": {"range": [0, 110]},
             "updatemenus": [{
                 "type": "buttons",
                 "showactive": False,
@@ -55,6 +55,11 @@ def print_insertion(arr, playspeed=600):
     st.plotly_chart(fig_dict, width="stretch")
 
 def print_merge(arr, playspeed=600):
-    final_arr, frame_data, step_count = sa.merge_sort(arr.copy())
+    final_arr_np, frame_data, step_count = sa.merge_sort(arr.copy())
     fig_dict = fig_dict_generator(arr, frame_data, playspeed, "Merge Sort")
+    st.plotly_chart(fig_dict, width="stretch")
+
+def print_quick(arr, playspeed=600):
+    final_arr_np, frame_data, step_count = sa.quick_sort(arr.copy())
+    fig_dict = fig_dict_generator(arr, frame_data, playspeed, "Quick Sort")
     st.plotly_chart(fig_dict, width="stretch")
