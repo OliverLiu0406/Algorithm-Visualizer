@@ -99,6 +99,8 @@ if st.session_state.main_option == "Sorting":
         vs.print_selection(ac.arr.copy(), ac.play_speed)
     elif sorting_opt == "Insertion Sort":
         vs.print_insertion(ac.arr.copy(), ac.play_speed)
+    elif sorting_opt == "Merge Sort":
+        vs.print_merge(ac.arr.copy(), ac.play_speed)
 
     col1, col2 = st.columns(2)
     with col1:

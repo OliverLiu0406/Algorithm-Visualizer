@@ -53,3 +53,8 @@ def print_insertion(arr, playspeed=600):
     final_arr, frame_data, step_count = sa.insertion_sort(arr.copy())
     fig_dict = fig_dict_generator(arr, frame_data, playspeed, "Insertion Sort")
     st.plotly_chart(fig_dict, width="stretch")
+
+def print_merge(arr, playspeed=600):
+    final_arr, frame_data, step_count = sa.merge_sort(arr.copy())
+    fig_dict = fig_dict_generator(arr, frame_data, playspeed, "Merge Sort")
+    st.plotly_chart(fig_dict, width="stretch")

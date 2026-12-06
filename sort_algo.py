@@ -1,4 +1,6 @@
 from enum import Enum
+import numpy as np
+import streamlit as st
 
 class FrameType(Enum):
     INIT = 'init'
@@ -13,10 +15,10 @@ def _frame_data_generator(arr, frame_data, frame_type: FrameType, step_count=0, 
                 "y": arr.copy(),
                 "type": "bar",
                 "marker": {"color": "royalblue" if frame_type==FrameType.INIT
-                           else("limegreen" if frame_type==FrameType.COMPLETE
+                           else("mediumaquamarine" if frame_type==FrameType.COMPLETE
                            else(color_list))
                            }
-            }],
+                }],
             "name": f"step_{step_count+1}" if frame_type==FrameType.COMPLETE else f"step_{step_count}"
         })
 
@@ -93,23 +95,61 @@ def insertion_sort(arr):
         _frame_data_generator(arr, frame_data, FrameType.COMPLETE,step_count)
         return arr, frame_data, step_count
 
-def merge(left, right):
-    result = []
+def merge(left, right, frame_data, step_count_dict, segment_range):
+    current_full_array = st.session_state.merge_arr
+    merged_arr = np.concatenate((left, right))
     left_current_index = 0
     right_current_index = 0
     for i in range(len(left) + len(right)):
+        step_count_dict["step_count"] += 1
+        _frame_data_generator(current_full_array, frame_data, FrameType.SEGMENT, step_count_dict["step_count"],
+                                ["lightsalmon" if idx in range(segment_range["start"],segment_range["start"]+len(left))
+                                else "lightskyblue" if idx in range(segment_range["start"]+len(left),segment_range["end"]+1)
+                                else "darkgray"
+                                for idx in range(len(current_full_array))
+                              ])
+
         if right_current_index >= len(right) or (left_current_index < len(left) and left[left_current_index] <= right[right_current_index]):
-            result.append(left[left_current_index])
+            merged_arr[i] = left[left_current_index]
             left_current_index += 1
         elif left_current_index >= len(left) or (right_current_index < len(right) and left[left_current_index] > right[right_current_index]):
-            result.append(right[right_current_index])
+            merged_arr[i] = right[right_current_index]
             right_current_index += 1
-    return result
+        current_full_array[segment_range["start"]:segment_range["end"]+1] = merged_arr
+    return merged_arr
 
-def merge_sort(arr):
+def merge_sort_helper(arr, frame_data, step_count_dict, total_length, segment_range):
+    current_full_array = st.session_state.merge_arr
     if len(arr) <= 1:
         return arr
     mid_index = len(arr) // 2
-    left = merge_sort(arr[:mid_index])
-    right = merge_sort(arr[mid_index:])
-    return merge(left, right)
+
+    step_count_dict["step_count"] += 1
+    _frame_data_generator(current_full_array, frame_data, FrameType.SEGMENT, step_count_dict["step_count"],
+                            ["lightsalmon" if idx in range(segment_range["start"],segment_range["start"]+mid_index)
+                            else ("skyblue" if idx in range(segment_range["start"]+mid_index,segment_range["end"]+1)
+                            else("darkgray")
+                            )for idx in range(len(current_full_array))])
+
+    left = merge_sort_helper(arr[:mid_index], frame_data, step_count_dict, total_length, {"start": segment_range["start"], "end": segment_range["start"]+mid_index-1})
+    right = merge_sort_helper(arr[mid_index:], frame_data, step_count_dict, total_length, {"start": segment_range["start"]+mid_index, "end": segment_range["end"]})
+    return merge(left, right, frame_data, step_count_dict, segment_range)
+
+def merge_sort(arr):
+    if len(arr) == 0:
+        return None, None, -1
+    else:
+        if "merge_arr" not in st.session_state:
+            st.session_state.merge_arr = arr.copy()
+
+        step_count_dict = {"step_count": 0}
+        frame_data = []
+        _frame_data_generator(arr, frame_data, FrameType.INIT)
+
+        sorted_arr = merge_sort_helper(arr, frame_data, step_count_dict, len(arr), {"start":0, "end":len(arr)-1})
+
+        _frame_data_generator(sorted_arr, frame_data, FrameType.COMPLETE, step_count_dict["step_count"])
+
+        if "merge_arr" in st.session_state:
+            del st.session_state.merge_arr
+        return sorted_arr, frame_data, step_count_dict["step_count"]

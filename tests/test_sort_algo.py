@@ -20,7 +20,7 @@ def test_insertion(sample_arr):
     assert step_count != -1
 
 def test_merge_sort(sample_arr):
-    sorted_arr = sa.merge_sort(sample_arr)
+    sorted_arr, frame_data, step_count = sa.merge_sort(sample_arr)
     assert sorted_arr == [-5, 1, 3, 4, 7]
-    #assert frame_data != None
-    #assert step_count != -1
+    assert frame_data != None
+    assert step_count != -1
