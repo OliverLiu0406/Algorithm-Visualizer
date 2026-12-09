@@ -1,10 +1,7 @@
-import numpy as np
-import sort_algo as sa
 import visualizer as vs
 import streamlit as st
 import pandas as pd
 from config import AppConfig
-import random
 
 #dialog functions
 @st.dialog("Settings", width="medium")
@@ -82,7 +79,7 @@ with st.sidebar:
     st.divider()
     for opt in main_option_list:
         is_active = st.session_state.main_option == opt
-        if st.button(opt, type="primary" if is_active else "secondary", width="stretch", disabled=True if opt is not "Sorting" else False):
+        if st.button(opt, type="primary" if is_active else "secondary", width="stretch"):
             st.session_state.main_option = opt
             st.rerun()
     st.divider()

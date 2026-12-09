@@ -1,6 +1,4 @@
-import numpy as np
 import sort_algo as sa
-import plotly.graph_objects as go
 import streamlit as st
 
 def fig_dict_generator(initial_arr, frame_data, playspeed, tittle="tittle"):
