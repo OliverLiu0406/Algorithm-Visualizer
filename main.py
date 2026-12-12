@@ -117,6 +117,17 @@ elif st.session_state.main_option == "Routing":
     st.info("This page is under development. Please vist another time:>")
 
 elif st.session_state.main_option == "Test Features":
+    def stream_reply(prompt):
+        stream = client.interactions.create(
+            model="gemini-3.8-flash",
+            input=prompt,
+            generation_config={"thinking_level": "low"},
+            stream=True,
+        )
+        for event in stream:
+            if event.event_type == "step.delta" and event.delta.type == "text":
+                yield event.delta.text
+
     client = genai.Client(api_key=st.secrets["GEMINI_API_KEY"])
     prompt = st.chat_input("Enter your questions.")
     if prompt:
@@ -125,10 +136,7 @@ elif st.session_state.main_option == "Test Features":
         with st.chat_message("assistant"):
             with st.spinner("thinking..."):
                 try:
-                    interaction = client.interactions.create(
-                    model="gemini-3.8-flash",
-                    input=prompt)
+                    st.write_stream(stream_reply(prompt))
                 except Exception as e:
                     st.error(f"Failed{e}")
                     st.stop()
-            st.write(interaction.output_text)
