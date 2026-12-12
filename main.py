@@ -126,7 +126,7 @@ elif st.session_state.main_option == "Test Features":
             generation_config={"thinking_level": "low"},
             stream=True,
         )
-        st.write(f"First word: {(time.perf_counter() - start):.2f}")
+        st.write(f"First word: {(time.perf_counter() - start):.2f}s")
         for event in stream:
             if event.event_type == "step.delta" and event.delta.type == "text":
                 yield event.delta.text
