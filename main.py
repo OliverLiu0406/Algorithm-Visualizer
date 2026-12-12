@@ -2,6 +2,7 @@ import visualizer as vs
 import streamlit as st
 import pandas as pd
 from config import AppConfig
+from google import genai
 
 #dialog functions
 @st.dialog("Settings", width="medium")
@@ -64,7 +65,7 @@ else:
 
 
 #State choices
-main_option_list = ["Sorting", "Searching", "Routing"]
+main_option_list = ["Sorting", "Searching", "Routing", "Test Features"]
 sorting_option_list = ["Bubble Sort",
                         "Selection Sort",
                         "Insertion Sort",
@@ -111,5 +112,23 @@ if st.session_state.main_option == "Sorting":
             customize_array()
 elif st.session_state.main_option == "Searching":
     st.info("This page is under development. Please vist another time:>")
+            
 elif st.session_state.main_option == "Routing":
     st.info("This page is under development. Please vist another time:>")
+
+elif st.session_state.main_option == "Test Features":
+    client = genai.Client(api_key=st.secrets["GEMINI_API_KEY"])
+    prompt = st.chat_input("Enter your questions.")
+    if prompt:
+        with st.chat_message("user"):
+            st.write(prompt)
+        with st.chat_message("assistant"):
+            with st.spinner("thinking..."):
+                try:
+                    interaction = client.interactions.create(
+                    model="gemini-3.8-flash",
+                    input=prompt)
+                except Exception as e:
+                    st.error(f"Failed{e}")
+                    st.stop()
+            st.write(interaction.output_text)
