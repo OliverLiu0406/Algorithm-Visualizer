@@ -3,6 +3,7 @@ import streamlit as st
 import pandas as pd
 from config import AppConfig
 from google import genai
+import time
 
 #dialog functions
 @st.dialog("Settings", width="medium")
@@ -118,19 +119,22 @@ elif st.session_state.main_option == "Routing":
 
 elif st.session_state.main_option == "Test Features":
     def stream_reply(prompt):
+        start = time.perf_counter()
         stream = client.interactions.create(
             model="gemini-3.8-flash",
             input=prompt,
             generation_config={"thinking_level": "low"},
             stream=True,
         )
+        st.write(f"First word: {(time.perf_counter() - start):.2f}")
         for event in stream:
             if event.event_type == "step.delta" and event.delta.type == "text":
                 yield event.delta.text
 
     client = genai.Client(api_key=st.secrets["GEMINI_API_KEY"])
-    prompt = st.chat_input("Enter your questions.")
+    prompt = st.chat_input("Reply")
     if prompt:
+        start = time.perf_counter()
         with st.chat_message("user"):
             st.write(prompt)
         with st.chat_message("assistant"):
@@ -139,4 +143,6 @@ elif st.session_state.main_option == "Test Features":
                     st.write_stream(stream_reply(prompt))
                 except Exception as e:
                     st.error(f"Failed{e}")
-                    st.stop()
+                    st.stop
+        total = time.perf_counter() - start
+        st.write(f"Time used: {total:.2f}s")
